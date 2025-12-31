@@ -1,0 +1,55 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Patients.CreateModel
+
+
+<h2>Ajouter un nouveau patient</h2>
+
+@if (Model.errorMessage.Length > 0)
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label>Nom</label>
+        <input class="form-control" name="Nom" />
+    </div>
+
+    <div class="mb-3">
+        <label>Prénom</label>
+        <input class="form-control" name="Prenom" />
+    </div>
+
+    <div class="mb-3">
+        <label>Date de naissance</label>
+        <input class="form-control" type="date" name="DateNaissance" />
+    </div>
+
+    <div class="mb-3">
+        <label>Sexe</label>
+        <select name="Sexe" class="form-control">
+            <option value="H">H</option>
+            <option value="F">F</option>
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Téléphone</label>
+        <input class="form-control" name="Telephone" />
+    </div>
+
+    <div class="mb-3">
+        <label>Adresse</label>
+        <input class="form-control" name="Adresse" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Ajouter</button>
+    <a class="btn btn-secondary" href="/Patients/Patients">Annuler</a>
+</form>
+
+@if (Model.successMessage.Length > 0)
+{
+    <div class="alert alert-success mt-3">@Model.successMessage</div>
+}
+

@@ -1,0 +1,64 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Medecins.MedecinsModel
+@{
+    ViewData["Title"] = "Liste des Médecins";
+}
+<h2>Liste des Médecins</h2>
+
+<a class="btn btn-primary mb-3" asp-page="/Medecins/Create">
+    Ajouter un Médecin
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Spécialité</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Adresse</th>
+            <th>Date d'embauche</th>
+            <th>Salaire</th>
+            <th>Sexe</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var m in Model.listMedecins)
+        {
+            <tr>
+                <td>@m.MedecinID</td>
+                <td>@m.Nom</td>
+                <td>@m.Prenom</td>
+                <td>@m.Specialite</td>
+                <td>@m.Email</td>
+                <td>@m.Telephone</td>
+                <td>@m.Adresse</td>
+                <td>@m.DateEmbauche</td>
+
+                <td>@m.Salaire</td>
+                <td>@m.Sexe</td>
+                <td>@m.Statut</td>
+
+                <td>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-primary btn-sm"
+                           asp-page="/Medecins/Edit" asp-route-id="@m.MedecinID">
+                            Éditer
+                        </a>
+
+                        <a class="btn btn-danger btn-sm"
+                           asp-page="/Medecins/Delete" asp-route-id="@m.MedecinID">
+                            Supprimer
+                        </a>
+                    </div>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

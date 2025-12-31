@@ -1,0 +1,33 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Services.ServicesModel
+
+<h2>Liste des services</h2>
+
+<p style="color:blue">Total services : @Model.ListeServices.Count</p>
+
+<a class="btn btn-primary btn-sm" href="/Services/Create">Nouveau service</a>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom du service</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.ListeServices)
+        {
+            <tr>
+                <td>@s.ServiceID</td>
+                <td>@s.NomService</td>
+                <td>@s.Description</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" href="/Services/Edit?id=@s.ServiceID">Éditer</a>
+                    <a class="btn btn-danger btn-sm" href="/Services/Delete?id=@s.ServiceID">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

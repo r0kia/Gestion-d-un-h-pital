@@ -1,0 +1,114 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+/* ===== PAGE LOGIN ===== */
+
+.login-page {
+    min-height: 100vh; /* hauteur écran */
+    display: flex;
+    justify-content: center; /* centre horizontal */
+    align-items: center; /* centre vertical */
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+    .login-card h2 {
+        color: #0d6efd; /* bleu hôpital */
+        font-weight: bold;
+    }
+
+/* bouton login */
+.btn-login {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+}
+
+    .btn-login:hover {
+        background-color: #0b5ed7;
+    }
+
+/* =========================
+   DASHBOARD SECRETAIRE et medecins 
+========================= */
+
+/* 🏥 Carte blanche hôpital */
+.card-hospital-white {
+    background-color: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e0e6ed;
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    /* Effet hover */
+    .card-hospital-white:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgba(13, 110, 253, 0.25);
+    }
+
+    /* Titres */
+    .card-hospital-white .card-title {
+        color: #0d6efd;
+        font-weight: bold;
+    }
+
+    /* Texte */
+    .card-hospital-white .card-text {
+        color: #555;
+    }
+
+/* 🔵 Bouton bleu hôpital */
+.btn-hospital {
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-weight: 600;
+    border: none;
+}
+
+    .btn-hospital:hover {
+        background-color: #0a58ca;
+        color: white;
+    }
+
+

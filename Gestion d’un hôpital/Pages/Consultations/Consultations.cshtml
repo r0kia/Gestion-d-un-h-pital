@@ -1,0 +1,47 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Consultations.ConsultationsModel
+
+<h2>Liste des consultations</h2>
+
+<p style="color:blue">
+    Total consultations : @Model.ListeConsultations.Count
+</p>
+
+<a class="btn btn-primary btn-sm" href="/Consultations/Create">
+    Nouvelle consultation
+</a>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Médecin</th>
+            <th>Date</th>
+            <th>Diagnostic</th>
+            <th>Traitement</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.ListeConsultations)
+        {
+            <tr>
+                <td>@c.ConsultationID</td>
+                <td>@c.PatientNom</td>
+                <td>@c.MedecinNom</td>
+                <td>@c.DateConsultation.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@c.Diagnostic</td>
+                <td>@c.Traitement</td>
+                <td>@c.Notes</td>
+                <td>
+                    <a class="btn btn-primary btn-sm"
+                       href="/Consultations/Edit?id=@c.ConsultationID">Éditer</a>
+                    <a class="btn btn-danger btn-sm"
+                       href="/Consultations/Delete?id=@c.ConsultationID">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

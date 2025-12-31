@@ -1,0 +1,23 @@
+﻿@page
+@model Gesthopital.Pages.Factures.DeleteModel
+
+<h2>Supprimer une facture</h2>
+
+<div class="alert alert-warning">
+    <p><strong>Patient :</strong> @Model.PatientNom</p>
+    <p><strong>Date facture :</strong> @Model.DateFacture.ToString("yyyy-MM-dd")</p>
+    <p><strong>Montant :</strong> @Model.MontantTotal DH</p>
+
+    <p class="text-danger mt-3">
+        Voulez-vous vraiment supprimer cette facture ?
+    </p>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="FactureID" />
+
+    <button class="btn btn-danger">Supprimer</button>
+    <a asp-page="/Factures/Factures" class="btn btn-secondary">
+        Annuler
+    </a>
+</form>

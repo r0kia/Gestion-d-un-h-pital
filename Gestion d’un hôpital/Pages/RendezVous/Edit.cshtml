@@ -1,0 +1,80 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.RendezVous.EditModel
+
+<h2>Modifier un Rendez‑Vous</h2>
+
+@if (Model.errorMessage.Length > 0)
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+
+<form method="post">
+
+    <!-- ID caché -->
+    <input type="hidden" name="RendezVousID" value="@Model.rdvInfo.RendezVousID" />
+
+    <div class="mb-3">
+        <label>Patient</label>
+        <select class="form-control" name="PatientID">
+            @foreach (var p in Model.ListePatients)
+            {
+                <option value="@p.PatientID"
+                        selected="@(p.PatientID == Model.rdvInfo.PatientID)">
+                    @p.Nom @p.Prenom
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Médecin</label>
+        <select class="form-control" name="MedecinID">
+            @foreach (var m in Model.ListeMedecins)
+            {
+                <option value="@m.MedecinID"
+                        selected="@(m.MedecinID == Model.rdvInfo.MedecinID)">
+                    @m.Nom @m.Prenom
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Date du rendez‑vous</label>
+        <input type="datetime-local"
+               class="form-control"
+               name="DateRendezVous"
+               value="@Model.rdvInfo.DateRendezVous" />
+    </div>
+
+    <div class="mb-3">
+        <label>Motif</label>
+        <input class="form-control"
+               name="Motif"
+               value="@Model.rdvInfo.Motif" />
+    </div>
+
+    <div class="mb-3">
+        <label>Statut</label>
+        <select class="form-control" name="Statut">
+            <option value="En attente" selected="@(Model.rdvInfo.Statut == "En attente")">En attente</option>
+            <option value="Programmé" selected="@(Model.rdvInfo.Statut == "Programmé")">Programmé</option>
+            <option value="Annulé" selected="@(Model.rdvInfo.Statut == "Annulé")">Annulé</option>
+            <option value="Terminé" selected="@(Model.rdvInfo.Statut == "Terminé")">Terminé</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Notes</label>
+        <textarea class="form-control" name="Notes">@Model.rdvInfo.Notes</textarea>
+    </div>
+
+    <button class="btn btn-primary">Enregistrer</button>
+    <a class="btn btn-secondary" href="/RendezVous/RendezVous">Annuler</a>
+
+</form>
+
+@if (Model.successMessage.Length > 0)
+{
+    <div class="alert alert-success mt-3">@Model.successMessage</div>
+}

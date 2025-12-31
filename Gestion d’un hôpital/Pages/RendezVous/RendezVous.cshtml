@@ -1,0 +1,41 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.RendezVous.RendezVousModel
+
+<h2>Liste des Rendez‑Vous</h2>
+
+<p style="color:blue">Total rendez‑vous : @Model.ListeRendezVous.Count</p>
+
+<a class="btn btn-primary btn-sm" href="/RendezVous/Create">Nouveau rendez‑vous</a>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Médecin</th>
+            <th>Date & Heure</th>
+            <th>Motif</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.ListeRendezVous)
+        {
+            <tr>
+                <td>@item.RendezVousID</td>
+                <td>@item.Patient</td>
+                <td>@item.Medecin</td>
+                <td>@item.DateRendezVous.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@item.Motif</td>
+                <td>@item.Statut</td>
+
+                <td>
+                    <a class="btn btn-primary btn-sm" href="/RendezVous/Edit?id=@item.RendezVousID">Éditer</a>
+                    <a class="btn btn-danger btn-sm" href="/RendezVous/Delete?id=@item.RendezVousID">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,48 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Medecins.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard Médecin";
+}
+
+<h2 class="mb-4">Dashboard Médecin</h2>
+
+<div class="row">
+    <!-- Consultations -->
+    <div class="col-md-4">
+        <div class="card card-hospital-white mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Consultations</h5>
+                <p class="card-text">Gérer les consultations</p>
+                <a asp-page="/Consultations/Consultations" class="btn btn-hospital">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rendez-vous -->
+    <div class="col-md-4">
+        <div class="card card-hospital-white mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Rendez‑vous</h5>
+                <p class="card-text">Voir les rendez‑vous</p>
+                <a asp-page="/RendezVous/RendezVous" class="btn btn-hospital">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ordonnances -->
+    <div class="col-md-4">
+        <div class="card card-hospital-white mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Ordonnances</h5>
+                <p class="card-text">Gérer les ordonnances</p>
+                <a asp-page="/Ordonnances/Ordonnances" class="btn btn-hospital">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

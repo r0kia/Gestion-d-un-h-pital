@@ -1,0 +1,66 @@
+﻿@page
+@model Gesthopital.Pages.Consultations.EditModel
+
+<h2>Modifier une consultation</h2>
+
+<form method="post">
+    <input type="hidden" name="ConsultationID" value="@Model.consultation.ConsultationID" />
+
+    <div class="form-group">
+        <label>Patient</label>
+        <select name="PatientID" class="form-control">
+            @foreach (var p in Model.Patients)
+            {
+                <option value="@p.PatientID"
+                        selected="@(p.PatientID == Model.consultation.PatientID)">
+                    @p.Nom @p.Prenom
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Médecin</label>
+        <select name="MedecinID" class="form-control">
+            @foreach (var m in Model.Medecins)
+            {
+                <option value="@m.MedecinID"
+                        selected="@(m.MedecinID == Model.consultation.MedecinID)">
+                    @m.Nom @m.Prenom
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Date</label>
+        <input type="datetime-local"
+               name="DateConsultation"
+               class="form-control"
+               value="@Model.consultation.DateConsultation.ToString("yyyy-MM-ddTHH:mm")" />
+    </div>
+
+    <div class="form-group">
+        <label>Diagnostic</label>
+        <input name="Diagnostic"
+               class="form-control"
+               value="@Model.consultation.Diagnostic" />
+    </div>
+
+    <div class="form-group">
+        <label>Traitement</label>
+        <input name="Traitement"
+               class="form-control"
+               value="@Model.consultation.Traitement" />
+    </div>
+
+    <div class="form-group">
+        <label>Notes</label>
+        <textarea name="Notes"
+                  class="form-control">@Model.consultation.Notes</textarea>
+    </div>
+
+    <br />
+    <button class="btn btn-primary">Enregistrer</button>
+    <a href="/Consultations/Consultations" class="btn btn-secondary">Annuler</a>
+</form>

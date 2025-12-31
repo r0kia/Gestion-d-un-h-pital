@@ -1,0 +1,50 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Factures.CreateModel
+
+<h2>Nouvelle facture</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label>Patient</label>
+        <select asp-for="Factures.PatientID" class="form-control">
+            @foreach (var p in Model.Patients)
+            {
+                <option value="@p.PatientID">
+                    @p.Nom @p.Prenom
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Consultation (optionnel)</label>
+        <select asp-for="Factures.ConsultationID" class="form-control">
+            <option value="">-- Aucune --</option>
+            @foreach (var c in Model.Consultations)
+            {
+                <option value="@c.ConsultationID">
+                    Consultation @c.ConsultationID
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Date facture</label>
+        <input asp-for="Factures.DateFacture" type="datetime-local" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Montant total</label>
+        <input asp-for="Factures.MontantTotal" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Mode de paiement</label>
+        <input asp-for="Factures.ModePaiement" class="form-control" />
+    </div>
+
+    <br />
+    <button class="btn btn-primary">Enregistrer</button>
+    <a asp-page="/Factures/Factures" class="btn btn-secondary">Annuler</a>
+</form>

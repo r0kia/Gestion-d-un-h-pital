@@ -1,0 +1,25 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Chambres.DeleteModel
+
+<h2 class="text-danger">Supprimer la chambre</h2>
+
+<div class="alert alert-warning">
+    <strong>Attention !</strong> Voulez-vous vraiment supprimer cette chambre ?
+</div>
+
+<table class="table table-bordered">
+    <tr><th>Numéro</th><td>@Model.Chambre.NumeroChambre</td></tr>
+    <tr><th>Type</th><td>@Model.Chambre.TypeChambre</td></tr>
+    <tr><th>Étage</th><td>@Model.Chambre.Etage</td></tr>
+    <tr><th>Capacité</th><td>@Model.Chambre.Capacite</td></tr>
+    <tr><th>Statut</th><td>@Model.Chambre.Statut</td></tr>
+    <tr><th>Prix / jour</th><td>@Model.Chambre.PrixParJour DH</td></tr>
+    <tr><th>Description</th><td>@Model.Chambre.Description</td></tr>
+</table>
+
+<form method="post">
+    <input type="hidden" name="id" value="@Model.Chambre.ChambreID" />
+
+    <button type="submit" class="btn btn-danger">🗑 Supprimer</button>
+    <a asp-page="/Chambres/Chambres" class="btn btn-secondary">Annuler</a>
+</form>

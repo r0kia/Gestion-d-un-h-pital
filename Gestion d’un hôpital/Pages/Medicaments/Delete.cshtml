@@ -1,0 +1,23 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Medicaments.DeleteModel
+
+<h2>Supprimer un médicament</h2>
+
+<div class="alert alert-warning">
+    <p><strong>Nom :</strong> @Model.NomMedicament</p>
+    <p><strong>Prix :</strong> @Model.Prix DH</p>
+    <p><strong>Stock :</strong> @Model.Stock</p>
+
+    <p class="text-danger mt-3">
+        Voulez-vous vraiment supprimer ce médicament ?
+    </p>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="MedicamentID" />
+
+    <button class="btn btn-danger">Supprimer</button>
+    <a asp-page="/Medicaments/Medicaments" class="btn btn-secondary">
+        Annuler
+    </a>
+</form>

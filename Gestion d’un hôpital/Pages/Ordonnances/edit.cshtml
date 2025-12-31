@@ -1,0 +1,59 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Ordonnances.EditModel
+
+<h2>Modifier ordonnance</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Ordonnance.OrdonnanceID" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label>Patient</label>
+        <select asp-for="Ordonnance.PatientID" class="form-control" disabled>
+            @foreach (var p in Model.Patients)
+            {
+                <option value="@p.PatientID">
+                    @p.Nom @p.Prenom
+                </option>
+            }
+        </select>
+        <small class="text-muted">Le patient ne peut pas être modifié</small>
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Médicament</label>
+        <select asp-for="Ordonnance.MedicamentID" class="form-control" required>
+            @foreach (var m in Model.Medicaments)
+            {
+                <option value="@m.MedicamentID">
+                    @m.NomMedicament
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Quantité</label>
+        <input asp-for="Ordonnance.Quantite" type="number" class="form-control" required />
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Posologie</label>
+        <input asp-for="Ordonnance.Posologie" class="form-control" required />
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Durée du traitement</label>
+        <input asp-for="Ordonnance.DureeTraitement" class="form-control" />
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Date ordonnance</label>
+        <input asp-for="Ordonnance.DateOrdonnance" type="date" class="form-control" />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a asp-page="/Ordonnances/Ordonnances" class="btn btn-secondary">Annuler</a>
+</form>

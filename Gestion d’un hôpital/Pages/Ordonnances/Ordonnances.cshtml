@@ -1,0 +1,51 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Ordonnances.OrdonnancesModel
+
+<h2>Liste des ordonnances</h2>
+
+<p style="color:blue">
+    Total ordonnances : @Model.ListeOrdonnances.Count
+</p>
+
+<a class="btn btn-primary btn-sm mb-3" href="/Ordonnances/Create">
+    Nouvelle ordonnance
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Médicament</th>
+            <th>Quantité</th>
+            <th>Posologie</th>
+            <th>Durée</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model.ListeOrdonnances)
+        {
+            <tr>
+                <td>@o.OrdonnanceID</td>
+                <td>@o.Patient</td>
+                <td>@o.Medicament</td>
+                <td>@o.Quantite</td>
+                <td>@o.Posologie</td>
+                <td>@o.DureeTraitement</td>
+                <td>@o.DateOrdonnance.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-primary btn-sm"
+                       href="/Ordonnances/Edit?id=@o.OrdonnanceID">
+                        Éditer
+                    </a>
+                    <a class="btn btn-danger btn-sm"
+                       href="/Ordonnances/Delete?id=@o.OrdonnanceID">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

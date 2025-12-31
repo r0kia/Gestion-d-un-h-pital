@@ -1,0 +1,65 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.RendezVous.CreateModel
+
+<h2>Ajouter un Rendez‑Vous</h2>
+
+@if (Model.errorMessage.Length > 0)
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Patient</label>
+        <select class="form-control" name="PatientID">
+            @foreach (var p in Model.ListePatients)
+            {
+                <option value="@p.PatientID">@p.Nom @p.Prenom</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Médecin</label>
+        <select class="form-control" name="MedecinID">
+            @foreach (var m in Model.ListeMedecins)
+            {
+                <option value="@m.MedecinID">@m.Nom @m.Prenom</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Date du Rendez‑Vous</label>
+        <input type="datetime-local" name="DateRendezVous" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Motif</label>
+        <input class="form-control" name="Motif" />
+    </div>
+<div class="mb-3">
+    <label>Statut</label>
+    <select class="form-control" name="Statut">
+        <option value="En attente">En attente</option>
+        <option value="Confirmé">Confirmé</option>
+        <option value="Annulé">Annulé</option>
+    </select>
+</div>
+
+
+    <div class="mb-3">
+        <label>Notes</label>
+        <textarea class="form-control" name="Notes"></textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Ajouter</button>
+    <a class="btn btn-secondary" href="/RendezVous/RendezVous">Annuler</a>
+
+</form>
+
+@if (Model.successMessage.Length > 0)
+{
+    <div class="alert alert-success mt-3">@Model.successMessage</div>
+}

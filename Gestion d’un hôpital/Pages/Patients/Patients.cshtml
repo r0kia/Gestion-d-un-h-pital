@@ -1,0 +1,48 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Patients.PatientsModel
+
+
+<h2>Liste des patients</h2>
+
+<p style="color:blue">Total patients : @Model.ListePatients.Count</p>
+
+<a class="btn btn-primary btn-sm" href="/Patients/Create">Nouveau patient</a>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Date Naissance</th>
+            <th>Sexe</th>
+            <th>Téléphone</th>
+            <th>Adresse</th>
+            <th>Date Inscription</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.ListePatients)
+        {
+            <tr>
+                <td>@item.PatientID</td>
+                <td>@item.Nom</td>
+                <td>@item.Prenom</td>
+                <td>@item.DateNaissance.ToShortDateString()</td>
+                <td>@item.Sexe</td>
+                <td>@item.Telephone</td>
+                <td>@item.Adresse</td>
+                <td>@item.DateInscription.ToShortDateString()</td>
+
+                <td>
+                   <a class="btn btn-primary btn-sm" href="/Patients/Edit?id=@item.PatientID">Éditer</a>
+<a class="btn btn-danger btn-sm" href="/Patients/Delete?id=@item.PatientID">Supprimer</a>
+
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

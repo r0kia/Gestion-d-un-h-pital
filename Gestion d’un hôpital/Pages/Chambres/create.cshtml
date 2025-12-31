@@ -1,0 +1,56 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Chambres.CreateModel
+
+<h2>Nouvelle chambre</h2>
+
+<form method="post">
+    <div class="form-group mb-2">
+        <label>Numéro de chambre</label>
+        <input asp-for="Chambre.NumeroChambre" class="form-control" required />
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Type de chambre</label>
+        <select asp-for="Chambre.TypeChambre" class="form-control" required>
+            <option value="">-- Choisir --</option>
+            <option>Simple</option>
+            <option>Double</option>
+            <option>ICU</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Étage</label>
+        <input asp-for="Chambre.Etage" type="number" class="form-control" required />
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Capacité (nombre de lits)</label>
+        <input asp-for="Chambre.Capacite" type="number" class="form-control" required />
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Statut</label>
+        <select asp-for="Chambre.Statut" class="form-control" required>
+            <option>Libre</option>
+            <option>Occupée</option>
+            <option>Maintenance</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Prix par jour (DH)</label>
+        <input asp-for="Chambre.PrixParJour" type="number" step="0.01"
+               class="form-control" required />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Description</label>
+        <textarea asp-for="Chambre.Description"
+                  class="form-control"
+                  rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a asp-page="/Chambres/Chambres" class="btn btn-secondary">Annuler</a>
+</form>

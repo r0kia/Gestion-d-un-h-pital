@@ -1,0 +1,68 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Patients.EditModel
+
+<h2>Informations du patient :</h2>
+
+<form method="post">
+    <!-- ID caché -->
+    <input type="hidden" name="PatientsID" value="@Model.patientInfo.PatientsID" />
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Nom</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Nom"
+                   value="@Model.patientInfo.Nom" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Prénom</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Prenom"
+                   value="@Model.patientInfo.Prenom" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Date de naissance</label>
+        <div class="col-sm-6">
+            <input type="date" class="form-control" name="DateNaissance"
+                   value="@Model.patientInfo.DateNaissance" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Sexe</label>
+        <div class="col-sm-6">
+            <select class="form-control" name="Sexe">
+                <option value="H" selected="@(Model.patientInfo.Sexe == "H")">Homme</option>
+                <option value="F" selected="@(Model.patientInfo.Sexe == "F")">Femme</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Téléphone</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Telephone"
+                   value="@Model.patientInfo.Telephone" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Adresse</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Adresse"
+                   value="@Model.patientInfo.Adresse" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="offset-sm-3 col-sm-3 d-grid">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+        <div class="col-sm-3 d-grid">
+            <a class="btn btn-outline-primary" href="/Patients/Patients">Annuler</a>
+        </div>
+    </div>
+</form>

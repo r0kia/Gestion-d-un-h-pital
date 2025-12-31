@@ -1,0 +1,53 @@
+﻿@page
+@model Gesthopital.Pages.Medicaments.MedicamentsModel
+
+<h2>Liste des médicaments</h2>
+
+<p style="color:blue">
+    Total médicaments : @Model.ListeMedicaments.Count
+</p>
+
+<a class="btn btn-primary btn-sm" href="/Medicaments/Create">
+    Nouveau médicament
+</a>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Stock</th>
+            <th>Date expiration</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ListeMedicaments)
+        {
+            <tr>
+                <td>@item.MedicamentID</td>
+                <td>@item.NomMedicament</td>
+                <td>@item.Prix DH</td>
+                <td>@item.Stock</td>
+                <td>
+                    @(item.DateExpiration.HasValue
+                                    ? item.DateExpiration.Value.ToShortDateString()
+                                    : "—")
+                </td>
+                <td>@item.Statut</td>
+                <td>
+                    <a class="btn btn-primary btn-sm"
+                       href="/Medicaments/Edit?id=@item.MedicamentID">
+                        Éditer
+                    </a>
+                    <a class="btn btn-danger btn-sm"
+                       href="/Medicaments/Delete?id=@item.MedicamentID">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

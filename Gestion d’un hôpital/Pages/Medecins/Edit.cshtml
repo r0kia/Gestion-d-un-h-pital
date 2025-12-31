@@ -1,0 +1,100 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Medecins.EditModel
+
+<h2>Informations du médecin :</h2>
+
+<!-- Message d'erreur -->
+@if (!string.IsNullOrEmpty(Model.errorMessage))
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+
+<form method="post">
+    <input type="hidden" name="MedecinID" value="@Model.Medecin.MedecinID" />
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Nom</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Nom" value="@Model.Medecin.Nom" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Prénom</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Prenom" value="@Model.Medecin.Prenom" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Spécialité</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Specialite" value="@Model.Medecin.Specialite" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Email</label>
+        <div class="col-sm-6">
+            <input type="email" class="form-control" name="Email" value="@Model.Medecin.Email" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Téléphone</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Telephone" value="@Model.Medecin.Telephone" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Adresse</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Adresse" value="@Model.Medecin.Adresse" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Date d'embauche</label>
+        <div class="col-sm-6">
+            <input type="date" class="form-control" name="DateEmbauche" value="@Model.Medecin.DateEmbauche" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Salaire</label>
+        <div class="col-sm-6">
+            <input type="number" step="0.01" class="form-control" name="Salaire" value="@Model.Medecin.Salaire" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Sexe</label>
+        <div class="col-sm-6">
+            <select class="form-control" name="Sexe">
+                <option value="H" selected="@(Model.Medecin.Sexe == "H")">Homme</option>
+                <option value="F" selected="@(Model.Medecin.Sexe == "F")">Femme</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Statut</label>
+        <div class="col-sm-6">
+            <select class="form-control" name="Statut">
+                <option value="Actif" selected="@(Model.Medecin.Statut == "Actif")">Actif</option>
+                <option value="En congé" selected="@(Model.Medecin.Statut == "En congé")">En congé</option>
+                <option value="Retraité" selected="@(Model.Medecin.Statut == "Retraité")">Retraité</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="offset-sm-3 col-sm-3 d-grid">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+        <div class="col-sm-3 d-grid">
+            <a class="btn btn-outline-primary" href="/Medecins/Medecins">Annuler</a>
+        </div>
+    </div>
+</form>

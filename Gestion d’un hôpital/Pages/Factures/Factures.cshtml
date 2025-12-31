@@ -1,0 +1,39 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Factures.FacturesModel
+
+<h2>Liste des factures</h2>
+
+<p style="color:blue">Total factures : @Model.ListeFactures.Count</p>
+
+<a class="btn btn-primary btn-sm" href="/Factures/Create">Nouvelle facture</a>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Date facture</th>
+            <th>Montant</th>
+            <th>Mode paiement</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model.ListeFactures)
+        {
+            <tr>
+                <td>@f.FactureID</td>
+                <td>@f.Patient</td>
+                <td>@f.DateFacture.ToShortDateString()</td>
+                <td>@f.MontantTotal DH</td>
+                <td>@f.ModePaiement</td>
+                <td>@f.Statut</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" href="/Factures/Edit?id=@f.FactureID">Éditer</a>
+                    <a class="btn btn-danger btn-sm" href="/Factures/Delete?id=@f.FactureID">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

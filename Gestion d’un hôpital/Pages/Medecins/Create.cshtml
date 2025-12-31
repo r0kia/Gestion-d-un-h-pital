@@ -1,0 +1,102 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Medecins.CreateModel
+
+<h2>Ajouter un Médecin</h2>
+
+@if (!string.IsNullOrEmpty(Model.errorMessage))
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+@if (!string.IsNullOrEmpty(Model.successMessage))
+{
+    <div class="alert alert-success">@Model.successMessage</div>
+}
+
+<form method="post">
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Nom</label>
+        <div class="col-sm-6">
+            <input type="text" name="Nom" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Prénom</label>
+        <div class="col-sm-6">
+            <input type="text" name="Prenom" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Spécialité</label>
+        <div class="col-sm-6">
+            <input type="text" name="Specialite" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Email</label>
+        <div class="col-sm-6">
+            <input type="email" name="Email" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Téléphone</label>
+        <div class="col-sm-6">
+            <input type="text" name="Telephone" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Adresse</label>
+        <div class="col-sm-6">
+            <input type="text" name="Adresse" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Date d'embauche</label>
+        <div class="col-sm-6">
+            <input type="date" name="DateEmbauche" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Salaire</label>
+        <div class="col-sm-6">
+            <input type="number" step="0.01" name="Salaire" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Sexe</label>
+        <div class="col-sm-6">
+            <select name="Sexe" class="form-control">
+                <option>Homme</option>
+                <option>Femme</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Statut</label>
+        <div class="col-sm-6">
+            <select name="Statut" class="form-control">
+                <option>Actif</option>
+                <option>En congé</option>
+                <option>Retraité</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="offset-sm-3 col-sm-3 d-grid">
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </div>
+        <div class="col-sm-3 d-grid">
+            <a class="btn btn-outline-secondary" href="/Medecins/Medecins">Annuler</a>
+        </div>
+    </div>
+</form>
+

@@ -1,0 +1,18 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Ordonnances.DeleteModel
+
+<h2 class="text-danger">Supprimer l’ordonnance</h2>
+
+<div class="alert alert-warning">
+    <p><strong>Patient :</strong> @Model.Ordonnance.PatientNom</p>
+    <p><strong>Médicament :</strong> @Model.Ordonnance.MedicamentNom</p>
+    <p><strong>Quantité :</strong> @Model.Ordonnance.Quantite</p>
+    <p><strong>Posologie :</strong> @Model.Ordonnance.Posologie</p>
+    <p><strong>Date :</strong> @Model.Ordonnance.DateOrdonnance.ToShortDateString()</p>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Ordonnance.OrdonnanceID" />
+    <button type="submit" class="btn btn-danger">🗑 Supprimer</button>
+    <a asp-page="/Ordonnances/Ordonnances" class="btn btn-secondary">Annuler</a>
+</form>

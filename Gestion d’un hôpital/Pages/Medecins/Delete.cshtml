@@ -1,0 +1,26 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Medecins.DeleteModel
+@using System.Data.SqlClient;
+
+@{
+    try
+    {
+        int id = Convert.ToInt32(Request.Query["id"]);
+
+        string connectionString = "Data Source=DESKTOP-CT3P7EA\\SQLEXPRESS;Initial Catalog=GesthopitalBD;Integrated Security=True;TrustServerCertificate=True";
+        using SqlConnection con = new SqlConnection(connectionString);
+
+        con.Open();
+        string sql = "DELETE FROM Medecins WHERE MedecinID=@id";
+
+        using SqlCommand cmd = new SqlCommand(sql, con);
+        cmd.Parameters.AddWithValue("@id", id);
+        cmd.ExecuteNonQuery();
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("Exception: " + ex.Message);
+    }
+
+    Response.Redirect("/Medecins/Medecins");
+}

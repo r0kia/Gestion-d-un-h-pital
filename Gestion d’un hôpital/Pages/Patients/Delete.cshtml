@@ -1,0 +1,12 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.Patients.DeleteModel
+
+<h2>Supprimer un patient</h2>
+
+<p>Voulez-vous vraiment supprimer ce patient ?</p>
+
+<form method="post">
+    <input type="hidden" asp-for="PatientID" />
+    <button class="btn btn-danger">Supprimer</button>
+    <a class="btn btn-secondary" href="/Patients/Patients">Annuler</a>
+</form>

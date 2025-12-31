@@ -1,0 +1,22 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Services.EditModel
+
+<h2>Modifier le service</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Service.ServiceID" />
+
+    <div class="form-group">
+        <label>Nom du service</label>
+        <input class="form-control" asp-for="Service.NomService" required />
+    </div>
+
+    <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control" asp-for="Service.Description"></textarea>
+    </div>
+
+    <br />
+    <button class="btn btn-primary">Mettre à jour</button>
+    <a asp-page="/Services/Services" class="btn btn-secondary">Annuler</a>
+</form>

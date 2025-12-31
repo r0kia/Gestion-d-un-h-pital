@@ -1,0 +1,53 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Consultations.CreateModel
+
+<h2>Nouvelle Consultation</h2>
+
+<form method="post">
+
+    <div class="form-group">
+        <label>Patient</label>
+        <select class="form-control" asp-for="Consultation.PatientID">
+            <option value="">-- Choisir un patient --</option>
+            @foreach (var p in Model.Patients)
+            {
+                <option value="@p.PatientID">@p.Nom @p.Prenom</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Médecin</label>
+        <select class="form-control" asp-for="Consultation.MedecinID">
+            <option value="">-- Choisir un médecin --</option>
+            @foreach (var m in Model.Medecins)
+            {
+                <option value="@m.MedecinID">@m.Nom @m.Prenom</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Date Consultation</label>
+        <input type="datetime-local" asp-for="Consultation.DateConsultation" class="form-control" />
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Diagnostic</label>
+        <input type="text" asp-for="Consultation.Diagnostic" class="form-control" />
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Traitement</label>
+        <input type="text" asp-for="Consultation.Traitement" class="form-control" />
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Notes</label>
+        <textarea asp-for="Consultation.Notes" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Enregistrer</button>
+    <a class="btn btn-secondary mt-3" href="/Consultations/Consultations">Annuler</a>
+
+</form>

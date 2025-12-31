@@ -1,0 +1,49 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Chambres.ChambresModel
+
+<h2>Liste des chambres</h2>
+
+<a asp-page="/Chambres/Create" class="btn btn-primary mb-3">
+    + Nouvelle chambre
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>N° Chambre</th>
+            <th>Type</th>
+            <th>Étage</th>
+            <th>Capacité</th>
+            <th>Statut</th>
+            <th>Prix / jour</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Chambres)
+        {
+            <tr>
+                <td>@c.NumeroChambre</td>
+                <td>@c.TypeChambre</td>
+                <td>@c.Etage</td>
+                <td>@c.Capacite</td>
+                <td>@c.Statut</td>
+                <td>@c.PrixParJour DH</td>
+                <td>@c.Description</td>
+                <td>
+                    <a asp-page="/Chambres/Edit" asp-route-id="@c.ChambreID"
+                       class="btn btn-sm btn-primary">
+                        Éditer
+                    </a>
+
+                    <a asp-page="/Chambres/Delete" asp-route-id="@c.ChambreID"
+                       class="btn btn-sm btn-danger">
+                        Supprimer
+                    </a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

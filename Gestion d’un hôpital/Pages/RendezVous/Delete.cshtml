@@ -1,0 +1,13 @@
+﻿@page
+@model Gestion_d_un_hôpital.Pages.RendezVous.DeleteModel
+
+<h2>Supprimer un rendez‑vous</h2>
+
+<p>Voulez-vous vraiment supprimer ce rendez‑vous ?</p>
+
+<form method="post">
+    <input type="hidden" asp-for="RendezVousID" />
+
+    <button class="btn btn-danger">Supprimer</button>
+    <a class="btn btn-secondary" href="/RendezVous/RendezVous">Annuler</a>
+</form>

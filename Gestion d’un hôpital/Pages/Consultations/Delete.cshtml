@@ -1,0 +1,23 @@
+﻿@page
+@model Gesthopital.Pages.Consultations.DeleteModel
+
+<h2>Supprimer une consultation</h2>
+
+<div class="alert alert-warning">
+    <p><strong>Patient :</strong> @Model.PatientNom</p>
+    <p><strong>Médecin :</strong> @Model.MedecinNom</p>
+    <p><strong>Date :</strong> @Model.DateConsultation.ToString("yyyy-MM-dd HH:mm")</p>
+
+    <p class="text-danger mt-3">
+        Voulez-vous vraiment supprimer cette consultation ?
+    </p>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="ConsultationID" />
+
+    <button class="btn btn-danger">Supprimer</button>
+    <a asp-page="/Consultations/Consultations" class="btn btn-secondary">
+        Annuler
+    </a>
+</form>

@@ -1,0 +1,21 @@
+﻿@page
+@model Gestion_d_un_hopital.Pages.Services.DeleteModel
+
+<h2>Supprimer un service</h2>
+
+<div class="alert alert-warning">
+    Voulez‑vous vraiment supprimer le service :
+    <strong>@Model.NomService</strong> ?
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="ServiceID" />
+
+    <button type="submit" class="btn btn-danger">
+        Supprimer
+    </button>
+
+    <a asp-page="/Services/Services" class="btn btn-secondary">
+        Annuler
+    </a>
+</form>
